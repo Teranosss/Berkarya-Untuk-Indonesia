@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reason Choose — Berkarya Untuk Indonesia</title>
+  <link rel="stylesheet" href="tabbaru.css" />
+  <link rel="icon" type="img/png" href="img/me6.png" />
+</head>
+<body>
+
+  <!-- navbar -->
+  <nav class="tb-nav">
+    <span class="tb-nav-logo">Berkarya Untuk Indonesia</span>
+    <a href="index.html" class="tb-nav-back">← Kembali</a>
+  </nav>
+
+  <!-- hero content -->
+  <section class="tb-hero">
+    <p class="tb-label reveal reveal-left">Reason Choose</p>
+    <h1 class="tb-title reveal reveal-right">Mengapa Memilih <span>Alasan ini?</span></h1>
+    <p class="tb-desc reveal reveal-left">
+     Karena desain ini dipilih karena mampu menyampaikan informasi secara jelas dan mudah dipahami oleh berbagai kalangan pengguna. Dengan tampilan yang sederhana dan terstruktur, pengunjung dapat langsung memahami tujuan utama website tanpa harus mencari informasi penting di berbagai bagian halaman.
+Pemilihan konsep modern minimalis juga bertujuan untuk menciptakan kesan profesional dan relevan dengan perkembangan desain web saat ini. Desain yang bersih memberikan pengalaman pengguna yang lebih baik serta membuat konten menjadi pusat perhatian utama dibandingkan elemen dekoratif yang tidak diperlukan.
+Warna-warna natural dipilih karena sesuai dengan tema "Berkarya Untuk Indonesia". Warna tersebut melambangkan pertumbuhan, harapan, dan keberlanjutan, sekaligus menggambarkan kekayaan alam Indonesia yang menjadi sumber inspirasi bagi generasi muda untuk terus berkarya dan berinovasi.
+Selain aspek visual, desain ini juga dirancang agar responsif dan nyaman digunakan pada berbagai ukuran perangkat, baik desktop maupun mobile. Dengan demikian, pesan yang ingin disampaikan dapat diterima dengan baik oleh seluruh pengguna tanpa terkendala oleh perangkat yang digunakan.
+    </p>
+  </section>
+
+  <!-- grass scene — full width, sticks to footer -->
+  <div class="tb-grass-wrap" id="grassWrap">
+    <div class="tb-ground"></div>
+  </div>
+
+  <!-- footer -->
+  <footer class="tb-footer">
+    <p>@<strong>2026 Amarsya Terano.</strong> All rights reserved.</p>
+    <p>Built by HTML, CSS & JS</p>
+  </footer>
+
+  <script src="tabbaru.js"></script>
+  <script>
+    // Scroll reveal dengan Intersection Observer
+    const revealEls = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          // delay bertahap untuk tiap elemen
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, i * 150);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.15
+    });
+
+    revealEls.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

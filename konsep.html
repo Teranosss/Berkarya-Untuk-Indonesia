@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concept Design — Berkarya Untuk Indonesia</title>
+  <link rel="stylesheet" href="tabbaru.css" />
+  <link rel="icon" type="img/png" href="img/me6.png" />
+</head>
+<body>
+
+  <!-- navbar -->
+  <nav class="tb-nav">
+    <span class="tb-nav-logo">Berkarya Untuk Indonesia</span>
+    <a href="index.html" class="tb-nav-back">← Kembali</a>
+  </nav>
+
+  <!-- hero content -->
+  <section class="tb-hero">
+    <p class="tb-label reveal reveal-left">Concept Design</p>
+    <h1 class="tb-title reveal reveal-right">Membangun <span>Konsep</span><br>yang Bermakna</h1>
+    <p class="tb-desc reveal reveal-left">
+ Landing page ini mengusung konsep Modern Minimalist dengan sentuhan Natural dan Inspirational. Konsep tersebut dipilih untuk menciptakan tampilan yang bersih, nyaman dilihat, serta mampu menyampaikan pesan utama secara efektif kepada pengunjung. Penggunaan tata letak yang sederhana membantu pengguna fokus pada informasi penting tanpa terganggu oleh elemen visual yang berlebihan.
+Pemilihan warna bernuansa coklat, hijau olive, dan warna-warna natural digunakan untuk merepresentasikan karakter Indonesia yang kaya akan alam, budaya, dan semangat pertumbuhan. Warna-warna tersebut juga memberikan kesan hangat, stabil, dan menenangkan sehingga menciptakan pengalaman visual yang lebih nyaman bagi pengguna saat menjelajahi halaman.
+Selain itu, penggunaan gambar hero berukuran penuh yang dipadukan dengan efek scroll bertujuan untuk memberikan kesan perjalanan, perkembangan, dan perubahan. Efek visual ini mendukung tema utama website yaitu mengajak masyarakat untuk terus berkarya dan berkontribusi dalam membangun masa depan Indonesia yang lebih baik.
+    </p>
+  </section>
+
+  <!-- grass scene — full width, sticks to footer -->
+  <div class="tb-grass-wrap" id="grassWrap">
+    <div class="tb-ground"></div>
+  </div>
+
+  <!-- footer -->
+  <footer class="tb-footer">
+    <p>@<strong>2026 Amarsya Terano.</strong> All rights reserved.</p>
+    <p>Built by HTML, CSS & JS</p>
+  </footer>
+
+  <script src="tabbaru.js"></script>
+  <script>
+    // Scroll reveal dengan Intersection Observer
+    const revealEls = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, i * 150);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.15
+    });
+
+    revealEls.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
